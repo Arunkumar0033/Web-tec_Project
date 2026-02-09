@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Chat Application</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0f172a;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* MAIN CHAT BOX (never changes size) */
+.container{
+width:450px;
+height:600px;
+background:white;
+border-radius:15px;
+box-shadow:0 0 20px black;
+overflow:hidden;
+}
+
+/* HEADER */
+header{
+height:60px;
+background:#2563eb;
+color:white;
+text-align:center;
+line-height:60px;
+font-size:20px;
+}
+
+/* CHAT AREA WRAPPER */
+.chat{
+height:540px;   /* 600 - header */
+}
+
+/* MESSAGE AREA (FIXED HEIGHT) */
+.chat-box{
+height:440px;   /* fixed */
+padding:10px;
+overflow-y:auto;   /* ONLY THIS SCROLLS */
+background:#f1f5f9;
+}
+
+/* INPUT BAR (FIXED HEIGHT) */
+.input-area{
+height:50px;
+display:flex;
+align-items:center;
+padding:5px;
+background:white;
+border-top:1px solid #ccc;
+}
+
+/* MESSAGES */
+.msg{
+margin:8px 0;
+max-width:70%;
+padding:8px;
+border-radius:10px;
+font-size:14px;
+}
+
+.user{
+background:#2563eb;
+color:white;
+margin-left:auto;
+}
+
+.bot{
+background:#e5e7eb;
+}
+
+/* INPUT */
+input{
+flex:1;
+height:32px;
+padding:5px 8px;
+border-radius:6px;
+border:1px solid #ccc;
+outline:none;
+}
+
+button{
+margin-left:6px;
+height:32px;
+padding:0 12px;
+border:none;
+background:#2563eb;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.login{
+padding:20px;
+text-align:center;
+}
+
+.hidden{display:none}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header>Chat Application</header>
+
+<div class="login" id="login">
+<input id="username" placeholder="Enter your name"><br><br>
+<button onclick="start()">Join Chat</button>
+</div>
+
+<div class="chat hidden" id="chat">
+
+<!-- FIXED MESSAGE AREA -->
+<div class="chat-box" id="box"></div>
+
+<!-- FIXED INPUT -->
+<div class="input-area">
+<input id="msg" placeholder="Type message..." onkeypress="if(event.key=='Enter')send()">
+<button onclick="send()">Send</button>
+</div>
+
+</div>
+
+</div>
+
+<script>
+var user="";
+
+var dataset={
+"hello":"Hello! How can I help you?",
+"hi":"Hi there!",
+"html":"HTML builds webpage structure.",
+"js":"JavaScript makes websites interactive.",
+"help":"Sure! What do you need?",
+"bye":"Goodbye!",
+"rajesh":"good morning master!"
+};
+
+function start(){
+user=document.getElementById("username").value;
+if(user=="") return;
+
+document.getElementById("login").style.display="none";
+document.getElementById("chat").style.display="block";
+addBot("Welcome "+user+" 👋");
+}
+
+function send(){
+var msg=document.getElementById("msg").value;
+if(msg=="") return;
+
+addUser(msg);
+document.getElementById("msg").value="";
+setTimeout(()=>reply(msg),300);
+}
+
+/* ADD USER MESSAGE */
+function addUser(text){
+var box=document.getElementById("box");
+box.innerHTML += `<div class="msg user">${user}: ${text}</div>`;
+box.scrollTop = box.scrollHeight;   // auto scroll
+}
+
+/* ADD BOT MESSAGE */
+function addBot(text){
+var box=document.getElementById("box");
+box.innerHTML += `<div class="msg bot"> ${text}</div>`;
+box.scrollTop = box.scrollHeight;
+}
+
+function reply(text){
+text=text.toLowerCase();
+
+for(let key in dataset){
+if(text.includes(key)){
+addBot(dataset[key]);
+return;
+}
+}
+
+addBot("Sorry, I didn't understand.");
+}
+</script>
+
+</body>
+</html>
